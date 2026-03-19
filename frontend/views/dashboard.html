@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAmukkala's Web Portal - Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>CAmukkala's Web Portal</h1>
+            </div>
+            <div class="header-right">
+                <span id="userGreeting">Welcome</span>
+                <button onclick="logout()" class="btn btn-logout">Logout</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel -->
+            <aside class="left-panel">
+                <nav class="nav-menu">
+                    <div class="menu-section">
+                        <h3>Menu</h3>
+                        <button class="nav-btn" onclick="showHome()" data-section="home">
+                            🏠 Home
+                        </button>
+                        <button class="nav-btn" onclick="showMyDocuments()" data-section="my-documents">
+                            📄 My Documents
+                        </button>
+                        <button class="nav-btn" onclick="showUploadDocument()" data-section="upload">
+                            📤 Upload Document
+                        </button>
+                        <button class="nav-btn" onclick="showSettings()" data-section="settings">
+                            ⚙️ User Settings
+                        </button>
+                    </div>
+
+                    <!-- Admin Menu -->
+                    <div id="adminMenuSection" class="menu-section admin-menu" style="display: none;">
+                        <h3>Admin Panel</h3>
+                        <button class="nav-btn" onclick="showAdminDashboard()" data-section="admin-dashboard">
+                            👥 Manage Users
+                        </button>
+                        <button class="nav-btn" onclick="showCategories()" data-section="categories">
+                            🏷️ Categories
+                        </button>
+                        <button class="nav-btn" onclick="showAdminDocuments()" data-section="admin-documents">
+                            📚 All Documents
+                        </button>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- Right Panel -->
+            <main class="right-panel">
+                <!-- Home Section -->
+                <section id="homeSection" class="content-section active">
+                    <h2>Welcome to CAmukkala's Web Portal</h2>
+                    <div class="welcome-content">
+                        <p>This is a secure document management system where you can:</p>
+                        <ul>
+                            <li>Create and manage your account</li>
+                            <li>Upload and organize documents by category</li>
+                            <li>Download your documents anytime</li>
+                            <li>Share access with administrators</li>
+                        </ul>
+                        <hr>
+                        <h3>Quick Actions</h3>
+                        <button onclick="showUploadDocument()" class="btn btn-action">📤 Upload a Document</button>
+                        <button onclick="showMyDocuments()" class="btn btn-action">📄 View My Documents</button>
+                    </div>
+                </section>
+
+                <!-- My Documents Section -->
+                <section id="myDocumentsSection" class="content-section">
+                    <h2>My Documents</h2>
+                    <div id="documentsContainer" class="documents-container">
+                        <p>Loading documents...</p>
+                    </div>
+                </section>
+
+                <!-- Upload Document Section -->
+                <section id="uploadSection" class="content-section">
+                    <h2>Upload Document</h2>
+                    <form onsubmit="handleUploadDocument(event)" class="upload-form">
+                        <div class="form-group">
+                            <label for="category">Category:</label>
+                            <select id="category" required>
+                                <option value="">Select a category...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="documentFile">Select File:</label>
+                            <input type="file" id="documentFile" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Upload</button>
+                        <div id="uploadMessage" class="message"></div>
+                    </form>
+                </section>
+
+                <!-- User Settings Section -->
+                <section id="settingsSection" class="content-section">
+                    <h2>User Settings</h2>
+                    <div id="userSettingsContent">
+                        <div id="userInfo"></div>
+                    </div>
+                </section>
+
+                <!-- Admin Dashboard Section -->
+                <section id="adminDashboardSection" class="content-section">
+                    <h2>Manage Users</h2>
+                    <div class="admin-panel">
+                        <div class="users-list">
+                            <h3>Users</h3>
+                            <select id="usersList" onchange="loadUserDocuments()" class="users-dropdown">
+                                <option value="">Select a user...</option>
+                            </select>
+                        </div>
+                        <div class="user-details">
+                            <h3>User Actions</h3>
+                            <div id="userActions"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- User Documents for Admin Section -->
+                <section id="userDocumentsSection" class="content-section">
+                    <h2>User Documents</h2>
+                    <div class="admin-upload">
+                        <h3>Upload Document for User</h3>
+                        <form onsubmit="handleAdminUpload(event)" class="upload-form">
+                            <div class="form-group">
+                                <label for="adminCategory">Category:</label>
+                                <select id="adminCategory" required>
+                                    <option value="">Select a category...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminDocumentFile">Select File:</label>
+                                <input type="file" id="adminDocumentFile" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Upload</button>
+                            <div id="adminUploadMessage" class="message"></div>
+                        </form>
+                    </div>
+                    <div id="userDocumentsContainer" class="documents-container">
+                        <p>Select a user to view documents</p>
+                    </div>
+                </section>
+
+                <!-- Categories Section -->
+                <section id="categoriesSection" class="content-section">
+                    <h2>Manage Categories</h2>
+                    <div class="admin-panel">
+                        <div class="category-form">
+                            <h3>Add New Category</h3>
+                            <form onsubmit="handleCreateCategory(event)">
+                                <div class="form-group">
+                                    <label for="categoryName">Category Name:</label>
+                                    <input type="text" id="categoryName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="categoryDesc">Description:</label>
+                                    <input type="text" id="categoryDesc">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Add Category</button>
+                                <div id="categoryMessage" class="message"></div>
+                            </form>
+                        </div>
+                        <div class="categories-list">
+                            <h3>Existing Categories</h3>
+                            <div id="categoriesContainer">
+                                <p>Loading categories...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- All Documents Section (Admin) -->
+                <section id="adminDocumentsSection" class="content-section">
+                    <h2>All Documents</h2>
+                    <div id="allDocumentsContainer" class="documents-container">
+                        <p>Loading documents...</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
